@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block title %}Lobby{% endblock %}
+{% block content %}
+<section class="panel auth"><h2>Set up your game</h2>
+<p class="help">Choose who sits at each colour. At least 2 seats must be in play.</p>
+<form id="setup" method="get" action="{% url 'play' %}">
+<div class="seat"><i class="dot red"></i><input class="input" name="n1" value="{% if user.is_authenticated %}{{ user.username }}{% else %}Player 1{% endif %}" maxlength="12" aria-label="Red name">
+<select class="input" name="t1"><option value="human">Human</option><option value="bot">Bot</option></select></div>
+<div class="seat"><i class="dot green"></i><input class="input" name="n2" value="Player 2" maxlength="12" aria-label="Green name">
+<select class="input" name="t2"><option value="human">Human</option><option value="bot" selected>Bot</option></select></div>
+<div class="seat"><i class="dot yellow"></i><input class="input" name="n3" value="Player 3" maxlength="12" aria-label="Yellow name">
+<select class="input" name="t3"><option value="human">Human</option><option value="bot" selected>Bot</option><option value="off">Not playing</option></select></div>
+<div class="seat"><i class="dot blue"></i><input class="input" name="n4" value="Player 4" maxlength="12" aria-label="Blue name">
+<select class="input" name="t4"><option value="human">Human</option><option value="bot" selected>Bot</option><option value="off">Not playing</option></select></div>
+<p class="err" id="e" hidden>Pick at least 2 players.</p>
+<button class="btn">Start game</button></form></section>
+<script>document.getElementById('setup').onsubmit=e=>{const off=[...e.target.querySelectorAll('select')].filter(s=>s.value==='off').length;
+if(off>2){e.preventDefault();document.getElementById('e').hidden=false}}</script>
+{% endblock %}

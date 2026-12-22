@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}Profile{% endblock %}
+{% block content %}
+<h1 class="h2">{{ user.username }}</h1>
+<section class="stats"><div><b>{{ total }}</b><span>Games played</span></div><div><b>{{ wins }}</b><span>Wins</span></div><div><b>{{ rate }}%</b><span>Win rate</span></div></section>
+<h2>Recent games</h2>
+{% if recent %}<div class="scroll"><table><thead><tr><th>Date</th><th>Winner</th><th>Result</th><th>Players</th><th>Moves</th></tr></thead><tbody>
+{% for m in recent %}<tr><td>{{ m.played_at|date:"d M Y, H:i" }}</td><td>{{ m.winner }}</td><td>{% if m.you_won %}Won{% else %}Lost{% endif %}</td><td>{{ m.players }}</td><td>{{ m.moves }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<p class="help">No games yet. Finish a match while logged in and it appears here.</p><a class="btn" href="{% url 'lobby' %}">Play a game</a>{% endif %}
+{% endblock %}

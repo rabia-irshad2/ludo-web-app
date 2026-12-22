@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<section class="panel auth"><h2>{{ title }}</h2>
+<form method="post" novalidate>{% csrf_token %}
+{% for f in form %}<div>{{ f }}{% for e in f.errors %}<p class="err">{{ e }}</p>{% endfor %}</div>{% endfor %}
+{% for e in form.non_field_errors %}<p class="err">{{ e }}</p>{% endfor %}
+<button class="btn">{{ btn }}</button></form>
+<p class="help">{{ alt }} <a href="{% url alt_url %}"><b>{{ alt_text }}</b></a></p></section>
+{% endblock %}

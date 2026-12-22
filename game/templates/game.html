@@ -1,0 +1,20 @@
+{% extends 'base.html' %}{% load static %}{% block title %}Playing Ludo{% endblock %}
+{% block content %}
+<div class="game">
+  <div class="board" id="board" role="application" aria-label="Ludo board"></div>
+  <aside class="hud">
+    <div id="players"></div>
+    <div class="roller"><button class="die" id="dice" aria-label="Roll the dice">&#9856;</button><p id="msg" aria-live="polite"></p></div>
+    <h3 class="sub">Move history</h3><ul class="log" id="log"></ul>
+    <div class="tools"><button class="iconbtn" id="snd"></button><button class="iconbtn" id="spd"></button><button class="iconbtn" id="prd"></button>
+      <button class="iconbtn" id="rulesBtn">Rules</button><button class="iconbtn" id="restart">Restart</button></div>
+    <p class="help">Space rolls the die. Click a glowing token, or Tab to it and press Enter.</p><p class="help">Predict shows each player's most likely next outcome and the chance of being captured. A dashed ring marks the suggested token.</p>
+  </aside>
+</div>
+<dialog id="rules"><h2>Rules</h2><ul><li>Roll a 6 to leave base.</li><li>Landing on an opponent sends them home, unless the square is a star or start square.</li>
+<li>A 6, a capture or a token reaching the centre gives another roll.</li><li>Finish with an exact roll.</li></ul>
+<form method="dialog"><button class="btn sm">Got it</button></form></dialog>
+<div class="modal" id="win"><div class="panel"><h2 id="wt"></h2><p class="help" id="wsub"></p>
+<a class="btn" href="">Play again</a> <a class="btn ghost" href="{% url 'lobby' %}">Change players</a></div></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/ludo.js' %}"></script><script type="module" src="{% static 'js/firebase-sync.js' %}"></script>{% endblock %}
