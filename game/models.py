@@ -2,6 +2,12 @@ from django.conf import settings
 from django.db import models
 
 
+class LoginLock(models.Model):
+    key = models.CharField(max_length=220, unique=True)
+    fails = models.PositiveSmallIntegerField(default=0)
+    until = models.DateTimeField(null=True, blank=True)
+
+
 class MatchResult(models.Model):
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='matches')
     winner = models.CharField(max_length=12)

@@ -1,26 +1,16 @@
-{% extends 'base.html' %}
-{% block content %}
-<section class="hero">
-  <div>
-    <h1>Roll. Race.<br>Get home first.</h1>
-    <p>Classic Ludo for 2 to 4 players. Share one screen with friends or play against bots, and track your results on your profile.</p>
-    <a class="btn" href="{% url 'lobby' %}">Start a game</a>
-    {% if not user.is_authenticated %}<a class="btn ghost" href="{% url 'signup' %}">Create account</a>{% endif %}
-  </div>
-  <button class="die" id="die" aria-label="Roll the dice">&#9861;</button>
-</section>
-<section class="features">
-  <div><h3>Play your way</h3><p>Two to four seats, each a person or a bot.</p></div>
-  <div><h3>Fair and clear</h3><p>Safe stars, exact finishes and a live move log.</p></div>
-  <div><h3>Your record</h3><p>Sign in and every finished game is saved.</p></div>
-</section>
-<section class="rules"><h2>How to play</h2>
-  <ul><li><b>Roll a 6</b> to bring a token out of your base.</li>
-  <li><b>Land on an opponent</b> to send their token back to base.</li>
-  <li><b>Stars and start squares</b> are safe. Nobody can be captured there.</li>
-  <li><b>Sixes, captures and arrivals</b> give you another roll.</li>
-  <li><b>Reach the centre</b> with an exact roll. First to bring all four tokens home wins.</li></ul></section>
-<script>const die=document.getElementById('die'),F=['\u2680','\u2681','\u2682','\u2683','\u2684','\u2685'];
-die.onclick=()=>{die.classList.add('roll');let n=0;const t=setInterval(()=>{die.textContent=F[Math.random()*6|0];
-if(++n>8){clearInterval(t);die.classList.remove('roll')}},70)};</script>
-{% endblock %}
+{% extends 'base.html' %}{% load static %}{% block pid %}home{% endblock %}{% block content %}
+<div class="topbar"><div class="tagpill"><button class="avatar" id="av" type="button">🦭</button>{% if user.is_authenticated %}{{ user.first_name|default:user.username }}{% else %}Guest{% endif %}</div>
+{% if not user.is_authenticated %}<a class="btn" href="{% url 'login' %}">Sign in</a>{% endif %}</div>
+<div class="logo-wrap"><div class="dice-hero"><div class="mini-board"><span class="peg y"></span><span class="peg b"></span><span class="peg r"></span><span class="peg g"></span><button class="bigdice" id="hd" type="button" aria-label="Roll">🎲</button></div></div><div class="logo">LUDO</div></div>
+<div class="menu"><a class="card wide grad-red" data-to="{% url 'lobby' %}?mode=online" href="{% url 'lobby' %}?mode=online"><span class="ic">🌐</span><span class="t">ONLINE MULTIPLAYER</span></a><a class="card wide grad-green" data-to="{% url 'friends' %}" href="{% url 'friends' %}"><span class="ic">👥</span><span class="t">PLAY WITH FRIENDS</span></a><a class="card grad-purple" data-to="{% url 'lobby' %}?mode=cpu" href="{% url 'lobby' %}?mode=cpu"><span class="ic">🤖</span><span class="t">VS COMPUTER</span></a><a class="card grad-pink" data-to="{% url 'lobby' %}?mode=dash" href="{% url 'lobby' %}?mode=dash"><span class="ic">⏱️</span><span class="t">LUDO DASH</span></a><a class="card wide grad-cyan" data-to="{% url 'lobby' %}?mode=local" href="{% url 'lobby' %}?mode=local"><span class="ic">📱</span><span class="t">LOCAL MULTIPLAYER</span></a></div>
+<div class="modal-wrap" id="pm"><div class="modal"><h3>Profile</h3><div class="avatars"><button class="navarrow" data-d="-1">‹</button><div class="avbox sel" id="pv">🦭</div><button class="navarrow" data-d="1">›</button></div>
+<button class="btn" id="th">Light / Dark</button>
+{% if user.is_authenticated %}<p><a class="btn" href="{% url 'profile' %}">My matches</a></p><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn ghost">Log out</button></form>{% endif %}
+<p><button class="btn" id="cl" style="background:var(--red)">CLOSE</button></p></div></div>
+{% endblock %}{% block scripts %}<script>const $=i=>document.getElementById(i),A=['🦭','🧔','🧑','🧕','🦁','🐼'];let a=0;try{a=+localStorage.getItem('av')||0}catch(e){}
+const show=()=>{$('av').textContent=$('pv').textContent=A[a]};show();
+$('av').onclick=()=>$('pm').classList.add('on');$('cl').onclick=()=>$('pm').classList.remove('on');
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{a=(a+ +b.dataset.d+A.length)%A.length;show();try{localStorage.setItem('av',a)}catch(e){}});
+$('th').onclick=()=>{const d=document.documentElement.dataset,t=d.theme==='dark'?'light':'dark';d.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
+$('hd').onclick=()=>{$('hd').textContent='⚀⚁⚂⚃⚄⚅'[Math.random()*6|0]};
+{% if not user.is_authenticated %}document.querySelectorAll('[data-to]').forEach(c=>c.href="{% url 'login' %}?next="+encodeURIComponent(c.dataset.to));{% endif %}</script>{% endblock %}

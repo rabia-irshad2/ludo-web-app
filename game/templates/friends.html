@@ -1,0 +1,5 @@
+{% extends 'base.html' %}{% load static %}{% block pid %}waiting{% endblock %}{% block content %}
+<a class="icon-btn back" href="{% url 'home' %}">←</a><div class="center" style="margin-top:3.2rem"><h2 style="text-align:center">Play with friends</h2>
+<div class="panel"><div class="whitecard"><p><b>Online rooms are coming soon.</b> For now, friends play together on this screen.</p><button class="btn" id="share" type="button">SHARE GAME LINK</button></div></div>
+<a class="btn startbtn" href="{% url 'lobby' %}?mode=local">START</a></div>
+{% endblock %}{% block scripts %}<script>share.onclick=()=>navigator.clipboard.writeText(location.origin).then(()=>share.textContent='Link copied',()=>share.textContent=location.origin)</script>{% endblock %}

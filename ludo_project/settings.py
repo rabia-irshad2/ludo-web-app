@@ -20,12 +20,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-8+065(3*w&%v&pg4i$i#p%a@1-%@(w=5%h17i1)+(f**d_ts5='
+import os
+from django.core.management.utils import get_random_secret_key
+DEBUG = os.environ.get('DEBUG', 'True') == 'True'
+SECRET_KEY = os.environ.get('SECRET_KEY') or (get_random_secret_key() if DEBUG else None)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [h for h in os.environ.get('ALLOWED_HOSTS', '').split(',') if h]
 
 
 # Application definition
@@ -130,3 +132,6 @@ MAILERS = {
 INSTALLED_APPS += ['game']
 LOGIN_REDIRECT_URL = 'lobby'
 LOGOUT_REDIRECT_URL = 'home'
+FIREBASE_PROJECT_ID = 'ludo-game-114bf'
+# Google popup needs this header value
+SECURE_CROSS_ORIGIN_OPENER_POLICY = 'same-origin-allow-popups'

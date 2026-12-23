@@ -1,20 +1,12 @@
-{% extends 'base.html' %}{% load static %}{% block title %}Playing Ludo{% endblock %}
-{% block content %}
-<div class="game">
-  <div class="board" id="board" role="application" aria-label="Ludo board"></div>
-  <aside class="hud">
-    <div id="players"></div>
-    <div class="roller"><button class="die" id="dice" aria-label="Roll the dice">&#9856;</button><p id="msg" aria-live="polite"></p></div>
-    <h3 class="sub">Move history</h3><ul class="log" id="log"></ul>
-    <div class="tools"><button class="iconbtn" id="snd"></button><button class="iconbtn" id="spd"></button><button class="iconbtn" id="prd"></button>
-      <button class="iconbtn" id="rulesBtn">Rules</button><button class="iconbtn" id="restart">Restart</button></div>
-    <p class="help">Space rolls the die. Click a glowing token, or Tab to it and press Enter.</p><p class="help">Predict shows each player's most likely next outcome and the chance of being captured. A dashed ring marks the suggested token.</p>
-  </aside>
-</div>
-<dialog id="rules"><h2>Rules</h2><ul><li>Roll a 6 to leave base.</li><li>Landing on an opponent sends them home, unless the square is a star or start square.</li>
-<li>A 6, a capture or a token reaching the centre gives another roll.</li><li>Finish with an exact roll.</li></ul>
-<form method="dialog"><button class="btn sm">Got it</button></form></dialog>
-<div class="modal" id="win"><div class="panel"><h2 id="wt"></h2><p class="help" id="wsub"></p>
-<a class="btn" href="">Play again</a> <a class="btn ghost" href="{% url 'lobby' %}">Change players</a></div></div>
-{% endblock %}
-{% block scripts %}<script src="{% static 'js/ludo.js' %}"></script><script type="module" src="{% static 'js/firebase-sync.js' %}"></script>{% endblock %}
+{% extends 'base.html' %}{% load static %}{% block pid %}game{% endblock %}{% block content %}
+<div class="center"><div class="gametop"><button class="circlebtn" type="button" onclick="quit.classList.add('on')">←</button><button class="circlebtn" id="snd"></button></div>
+<div class="gamewrap"><div class="pbadge pb-tl" id="pb-green"><span class="pav" style="background:var(--green)">🧔</span><span></span></div><div class="pbadge pb-tr" id="pb-yellow"><span class="pav" style="background:var(--yellow)">👳</span><span></span></div><div class="pbadge pb-br" id="pb-blue"><span class="pav" style="background:var(--blue)">🧕</span><span></span></div><div class="pbadge pb-bl" id="pb-red"><span class="pav" style="background:var(--red)">🧔</span><span></span></div><div class="board" id="board"></div><div class="starbox">⭐ <span id="stars">0</span></div><button id="dice" aria-label="Roll the dice">⚀</button></div>
+<div style="text-align:center;margin-top:4rem"><button class="btn" style="background:var(--red)" type="button" onclick="dice.click()">🎲 ROLL DICE</button><br><p class="taphint" id="msg" aria-live="polite"></p></div>
+<div class="tools"><button id="spd"></button><button id="prd"></button><button id="rulesBtn">Rules</button><button id="restart">Restart</button></div>
+<div id="players"></div><ul class="log" id="log"></ul></div>
+<dialog id="rules"><h2>Rules</h2><p>Roll 6 to leave base. Landing on an opponent sends it home, except on safe squares. A 6, capture or arrival rolls again. Ludo Dash: first token home wins.</p><form method="dialog"><button class="btn">Got it</button></form></dialog>
+<div class="modal-wrap" id="quit"><div class="modal"><h2>Are you sure you want to quit?</h2><div class="row"><a class="btn" style="background:var(--red)" href="{% url 'home' %}">YES</a><button class="btn" style="background:var(--green)" onclick="quit.classList.remove('on')">NO</button></div></div></div>
+<div class="modal-wrap" id="win"><div class="modal"><h2 id="wt"></h2><p id="wsub"></p><p><a class="btn" href="">Play again</a></p><a class="btn ghost" href="{% url 'home' %}">Home</a></div></div>
+<div class="modal-wrap on" id="count"><div class="startpop" id="ct">3</div></div>
+{% endblock %}{% block scripts %}<script src="{% static 'js/ludo.js' %}"></script><script type="module" src="{% static 'js/firebase-sync.js' %}"></script>
+<script>let c=3;const t=setInterval(()=>{if(--c)ct.textContent=c;else{clearInterval(t);count.classList.remove('on')}},700)</script>{% endblock %}

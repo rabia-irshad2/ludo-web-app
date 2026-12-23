@@ -1,18 +1,13 @@
-{% extends 'base.html' %}{% block title %}Lobby{% endblock %}
-{% block content %}
-<section class="panel auth"><h2>Set up your game</h2>
-<p class="help">Choose who sits at each colour. At least 2 seats must be in play.</p>
-<form id="setup" method="get" action="{% url 'play' %}">
-<div class="seat"><i class="dot red"></i><input class="input" name="n1" value="{% if user.is_authenticated %}{{ user.username }}{% else %}Player 1{% endif %}" maxlength="12" aria-label="Red name">
-<select class="input" name="t1"><option value="human">Human</option><option value="bot">Bot</option></select></div>
-<div class="seat"><i class="dot green"></i><input class="input" name="n2" value="Player 2" maxlength="12" aria-label="Green name">
-<select class="input" name="t2"><option value="human">Human</option><option value="bot" selected>Bot</option></select></div>
-<div class="seat"><i class="dot yellow"></i><input class="input" name="n3" value="Player 3" maxlength="12" aria-label="Yellow name">
-<select class="input" name="t3"><option value="human">Human</option><option value="bot" selected>Bot</option><option value="off">Not playing</option></select></div>
-<div class="seat"><i class="dot blue"></i><input class="input" name="n4" value="Player 4" maxlength="12" aria-label="Blue name">
-<select class="input" name="t4"><option value="human">Human</option><option value="bot" selected>Bot</option><option value="off">Not playing</option></select></div>
-<p class="err" id="e" hidden>Pick at least 2 players.</p>
-<button class="btn">Start game</button></form></section>
-<script>document.getElementById('setup').onsubmit=e=>{const off=[...e.target.querySelectorAll('select')].filter(s=>s.value==='off').length;
-if(off>2){e.preventDefault();document.getElementById('e').hidden=false}}</script>
-{% endblock %}
+{% extends 'base.html' %}{% load static %}{% block pid %}setup{% endblock %}{% block content %}
+<a class="icon-btn back" href="{% url 'home' %}">←</a><div class="center" style="margin-top:3.2rem">
+<div class="panel"><h3>Choose no. of players</h3><div class="pbtns" id="pp"><button type="button" data-n="2" class="sel">2P</button><button type="button" data-n="3">3P</button><button type="button" data-n="4">4P</button></div></div>
+<div class="panel" style="margin-top:1rem"><h3>Choose color</h3><div class="colors" id="cc">
+<div class="swatch sel" data-c="red"><div class="tok r"></div></div><div class="swatch" data-c="green"><div class="tok g"></div></div><div class="swatch" data-c="blue"><div class="tok b"></div></div><div class="swatch" data-c="yellow"><div class="tok y"></div></div></div>
+<details class="names"><summary>Player names</summary><input data-k="red" maxlength="12" placeholder="Red name"><input data-k="green" maxlength="12" placeholder="Green name"><input data-k="yellow" maxlength="12" placeholder="Yellow name"><input data-k="blue" maxlength="12" placeholder="Blue name"></details></div>
+<button class="btn startbtn" id="start" type="button">START</button></div>
+{% endblock %}{% block scripts %}<script>const O=['red','green','yellow','blue'],mode=new URLSearchParams(location.search).get('mode')||'cpu';let n=2,me='red';
+const pick=(box,el)=>{box.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel')};
+pp.onclick=e=>{const b=e.target.closest('[data-n]');if(b){n=+b.dataset.n;pick(pp,b)}};cc.onclick=e=>{const b=e.target.closest('[data-c]');if(b){me=b.dataset.c;pick(cc,b)}};
+start.onclick=()=>{const i=O.indexOf(me),on=(n==2?[0,2]:n==3?[0,1,2]:[0,1,2,3]).map(k=>(i+k)%4),q=new URLSearchParams({mode,me});
+O.forEach((c,k)=>{q.set('t'+(k+1),!on.includes(k)?'off':k==i||mode=='local'?'human':'bot');const v=document.querySelector(`[data-k=${c}]`).value;if(v)q.set('n'+(k+1),v)});
+go(()=>location.href="{% url 'play' %}?"+q)};</script>{% endblock %}

@@ -1,9 +1,12 @@
-{% extends 'base.html' %}{% block title %}{{ title }}{% endblock %}
-{% block content %}
-<section class="panel auth"><h2>{{ title }}</h2>
-<form method="post" novalidate>{% csrf_token %}
-{% for f in form %}<div>{{ f }}{% for e in f.errors %}<p class="err">{{ e }}</p>{% endfor %}</div>{% endfor %}
+{% extends 'base.html' %}{% load static %}{% block pid %}login{% endblock %}{% block content %}
+<a class="icon-btn back" href="{% url 'home' %}">←</a><div class="authcard" style="margin:3rem auto"><div class="authtop"><div class="dice3d"></div><h2>Ludo Club</h2></div>
+<div class="tabs2"><a href="{% url 'login' %}?next={{ request.GET.next|urlencode }}" class="{% if request.resolver_match.url_name == 'login' %}on{% endif %}">Sign In</a><a href="{% url 'signup' %}?next={{ request.GET.next|urlencode }}" class="{% if request.resolver_match.url_name == 'signup' %}on{% endif %}">Sign Up</a></div>
+<form method="post" novalidate>{% csrf_token %}<input type="hidden" name="next" value="{{ request.GET.next }}">
+{% for f in form %}<label>{{ f.label }}</label>{{ f }}{% for e in f.errors %}<p class="err">{{ e }}</p>{% endfor %}{% endfor %}
 {% for e in form.non_field_errors %}<p class="err">{{ e }}</p>{% endfor %}
-<button class="btn">{{ btn }}</button></form>
-<p class="help">{{ alt }} <a href="{% url alt_url %}"><b>{{ alt_text }}</b></a></p></section>
-{% endblock %}
+<label><input type="checkbox" style="width:auto" id="sp"> Show password</label><button class="btn" style="width:100%;background:var(--red)">{{ btn }}</button></form>
+<div class="orline">OR</div><button type="button" class="glogin" id="google">🔵 Continue with Google</button><p class="err" id="gerr" hidden></p>
+<p style="text-align:center"><a href="{{ request.GET.next|default:'/lobby/' }}" id="guest"><b>Play as guest</b></a></p></div>
+{% endblock %}{% block scripts %}<script type="module" src="{% static 'js/google-login.js' %}"></script><script>
+document.getElementById('sp').onchange=e=>document.querySelectorAll('[name^=password]').forEach(i=>i.type=e.target.checked?'text':'password');
+const g=document.getElementById('guest');if(!g.getAttribute('href').startsWith('/')||g.getAttribute('href').startsWith('//'))g.href='/lobby/';</script>{% endblock %}
