@@ -1,3 +1,7 @@
-Django>=5.2
+Django>=6.1,<6.2
 google-auth
 requests
+gunicorn
+whitenoise
+dj-database-url
+psycopg[binary]
