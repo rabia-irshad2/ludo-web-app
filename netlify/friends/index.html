@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ludo Club</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/club.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script></head>
+<body><main class="page on hpage" id="waiting">
+<a class="icon-btn back" href="/">←</a><div class="center" style="margin-top:3.2rem"><h2 style="text-align:center">Play with friends</h2>
+<div class="panel"><div class="whitecard"><p><b>Online rooms are coming soon.</b> For now, friends play together on this screen.</p><button class="btn" id="share" type="button">SHARE GAME LINK</button></div></div>
+<a class="btn startbtn" href="/lobby/?mode=local">START</a></div>
+</main>
+<section class="page" id="loading" style="position:fixed;inset:0;z-index:60"><div class="lload"><div class="logo">🎲 LUDO CLUB</div><div class="spin"></div><div class="pbar"><i></i></div><p>Loading your game…</p></div></section>
+<script>function go(f){document.getElementById('loading').classList.add('on');setTimeout(f,2200)}
+addEventListener('pageshow',()=>document.getElementById('loading').classList.remove('on'))</script>
+<script>share.onclick=()=>navigator.clipboard.writeText(location.origin).then(()=>share.textContent='Link copied',()=>share.textContent=location.origin)</script></body></html>

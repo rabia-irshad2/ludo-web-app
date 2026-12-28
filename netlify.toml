@@ -1,9 +1,2 @@
 [build]
   publish = "netlify"
-
-# Replace YOUR-APP with your Render service name
-[[redirects]]
-  from = "/*"
-  to = "https://YOUR-APP.onrender.com/:splat"
-  status = 200
-  force = true

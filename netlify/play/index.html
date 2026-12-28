@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ludo Club</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/club.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script></head>
+<body><main class="page on hpage" id="game">
+<div class="center"><div class="gametop"><button class="circlebtn" type="button" onclick="quit.classList.add('on')">←</button><button class="circlebtn" id="snd"></button></div>
+<div class="gamewrap"><div class="pbadge pb-tl" id="pb-green"><span class="pav" style="background:var(--green)">🧔</span><span></span></div><div class="pbadge pb-tr" id="pb-yellow"><span class="pav" style="background:var(--yellow)">👳</span><span></span></div><div class="pbadge pb-br" id="pb-blue"><span class="pav" style="background:var(--blue)">🧕</span><span></span></div><div class="pbadge pb-bl" id="pb-red"><span class="pav" style="background:var(--red)">🧔</span><span></span></div><div class="board" id="board"></div><div class="starbox">⭐ <span id="stars">0</span></div><button id="dice" aria-label="Roll the dice">⚀</button></div>
+<div style="text-align:center;margin-top:4rem"><button class="btn" style="background:var(--red)" type="button" onclick="dice.click()">🎲 ROLL DICE</button><br><p class="taphint" id="msg" aria-live="polite"></p></div>
+<div class="tools"><button id="spd"></button><button id="prd"></button><button id="rulesBtn">Rules</button><button id="restart">Restart</button></div>
+<div id="players"></div><ul class="log" id="log"></ul></div>
+<dialog id="rules"><h2>Rules</h2><p>Roll 6 to leave base. Landing on an opponent sends it home, except on safe squares. A 6, capture or arrival rolls again. Ludo Dash: first token home wins.</p><form method="dialog"><button class="btn">Got it</button></form></dialog>
+<div class="modal-wrap" id="quit"><div class="modal"><h2>Are you sure you want to quit?</h2><div class="row"><a class="btn" style="background:var(--red)" href="/">YES</a><button class="btn" style="background:var(--green)" onclick="quit.classList.remove('on')">NO</button></div></div></div>
+<div class="modal-wrap" id="win"><div class="modal"><h2 id="wt"></h2><p id="wsub"></p><p><a class="btn" href="">Play again</a></p><a class="btn ghost" href="/">Home</a></div></div>
+<div class="modal-wrap on" id="count"><div class="startpop" id="ct">3</div></div>
+</main>
+<section class="page" id="loading" style="position:fixed;inset:0;z-index:60"><div class="lload"><div class="logo">🎲 LUDO CLUB</div><div class="spin"></div><div class="pbar"><i></i></div><p>Loading your game…</p></div></section>
+<script>function go(f){document.getElementById('loading').classList.add('on');setTimeout(f,2200)}
+addEventListener('pageshow',()=>document.getElementById('loading').classList.remove('on'))</script>
+<script src="/static/js/ludo.js"></script><script type="module" src="/static/js/firebase-sync.js"></script>
+<script>let c=3;const t=setInterval(()=>{if(--c)ct.textContent=c;else{clearInterval(t);count.classList.remove('on')}},700)</script></body></html>

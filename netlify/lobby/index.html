@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ludo Club</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/club.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script></head>
+<body><main class="page on hpage" id="setup">
+<a class="icon-btn back" href="/">←</a><div class="center" style="margin-top:3.2rem">
+<div class="panel"><h3>Choose no. of players</h3><div class="pbtns" id="pp"><button type="button" data-n="2" class="sel">2P</button><button type="button" data-n="3">3P</button><button type="button" data-n="4">4P</button></div></div>
+<div class="panel" style="margin-top:1rem"><h3>Choose color</h3><div class="colors" id="cc">
+<div class="swatch sel" data-c="red"><div class="tok r"></div></div><div class="swatch" data-c="green"><div class="tok g"></div></div><div class="swatch" data-c="blue"><div class="tok b"></div></div><div class="swatch" data-c="yellow"><div class="tok y"></div></div></div>
+<details class="names"><summary>Player names</summary><input data-k="red" maxlength="12" placeholder="Red name"><input data-k="green" maxlength="12" placeholder="Green name"><input data-k="yellow" maxlength="12" placeholder="Yellow name"><input data-k="blue" maxlength="12" placeholder="Blue name"></details></div>
+<button class="btn startbtn" id="start" type="button">START</button></div>
+</main>
+<section class="page" id="loading" style="position:fixed;inset:0;z-index:60"><div class="lload"><div class="logo">🎲 LUDO CLUB</div><div class="spin"></div><div class="pbar"><i></i></div><p>Loading your game…</p></div></section>
+<script>function go(f){document.getElementById('loading').classList.add('on');setTimeout(f,2200)}
+addEventListener('pageshow',()=>document.getElementById('loading').classList.remove('on'))</script>
+<script>const O=['red','green','yellow','blue'],mode=new URLSearchParams(location.search).get('mode')||'cpu';let n=2,me='red';
+const pick=(box,el)=>{box.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));el.classList.add('sel')};
+pp.onclick=e=>{const b=e.target.closest('[data-n]');if(b){n=+b.dataset.n;pick(pp,b)}};cc.onclick=e=>{const b=e.target.closest('[data-c]');if(b){me=b.dataset.c;pick(cc,b)}};
+start.onclick=()=>{const i=O.indexOf(me),on=(n==2?[0,2]:n==3?[0,1,2]:[0,1,2,3]).map(k=>(i+k)%4),q=new URLSearchParams({mode,me});
+O.forEach((c,k)=>{q.set('t'+(k+1),!on.includes(k)?'off':k==i||mode=='local'?'human':'bot');const v=document.querySelector(`[data-k=${c}]`).value;if(v)q.set('n'+(k+1),v)});
+go(()=>location.href="/play/?"+q)};</script></body></html>
