@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ludo Club</title><link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/club.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||'light'}catch(e){}</script></head>
+<body><main class="page on hpage" id="home">
+<div class="topbar"><div class="tagpill"><button class="avatar" id="av" type="button">🦭</button>Guest</div>
+</div>
+<div class="logo-wrap"><div class="dice-hero"><div class="mini-board"><span class="peg y"></span><span class="peg b"></span><span class="peg r"></span><span class="peg g"></span><button class="bigdice" id="hd" type="button" aria-label="Roll">🎲</button></div></div><div class="logo">LUDO</div></div>
+<div class="menu"><a class="card wide grad-red" data-to="/lobby/?mode=online" href="/lobby/?mode=online"><span class="ic">🌐</span><span class="t">ONLINE MULTIPLAYER</span></a><a class="card wide grad-green" data-to="/friends/" href="/friends/"><span class="ic">👥</span><span class="t">PLAY WITH FRIENDS</span></a><a class="card grad-purple" data-to="/lobby/?mode=cpu" href="/lobby/?mode=cpu"><span class="ic">🤖</span><span class="t">VS COMPUTER</span></a><a class="card grad-pink" data-to="/lobby/?mode=dash" href="/lobby/?mode=dash"><span class="ic">⏱️</span><span class="t">LUDO DASH</span></a><a class="card wide grad-cyan" data-to="/lobby/?mode=local" href="/lobby/?mode=local"><span class="ic">📱</span><span class="t">LOCAL MULTIPLAYER</span></a></div>
+<div class="modal-wrap" id="pm"><div class="modal"><h3>Profile</h3><div class="avatars"><button class="navarrow" data-d="-1">‹</button><div class="avbox sel" id="pv">🦭</div><button class="navarrow" data-d="1">›</button></div>
+<button class="btn" id="th">Light / Dark</button>
+
+<p><button class="btn" id="cl" style="background:var(--red)">CLOSE</button></p></div></div>
+</main>
+<section class="page" id="loading" style="position:fixed;inset:0;z-index:60"><div class="lload"><div class="logo">🎲 LUDO CLUB</div><div class="spin"></div><div class="pbar"><i></i></div><p>Loading your game…</p></div></section>
+<script>function go(f){document.getElementById('loading').classList.add('on');setTimeout(f,2200)}
+addEventListener('pageshow',()=>document.getElementById('loading').classList.remove('on'))</script>
+<script>const $=i=>document.getElementById(i),A=['🦭','🧔','🧑','🧕','🦁','🐼'];let a=0;try{a=+localStorage.getItem('av')||0}catch(e){}
+const show=()=>{$('av').textContent=$('pv').textContent=A[a]};show();
+$('av').onclick=()=>$('pm').classList.add('on');$('cl').onclick=()=>$('pm').classList.remove('on');
+document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{a=(a+ +b.dataset.d+A.length)%A.length;show();try{localStorage.setItem('av',a)}catch(e){}});
+$('th').onclick=()=>{const d=document.documentElement.dataset,t=d.theme==='dark'?'light':'dark';d.theme=t;try{localStorage.setItem('theme',t)}catch(e){}};
+$('hd').onclick=()=>{$('hd').textContent='⚀⚁⚂⚃⚄⚅'[Math.random()*6|0]};
+</script></body></html>
